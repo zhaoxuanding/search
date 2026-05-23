@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多站聯合影片搜尋</title>
+<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 顶栏 -->
+  <div class="topbar">
+    <span class="kbd-hint">
+      <kbd class="kbd">/</kbd>搜 <kbd class="kbd">D</kbd>直达 <kbd class="kbd">B</kbd>盲盒 <kbd class="kbd">Esc</kbd>
+    </span>
+    <button id="viewToggle" title="切换紧凑/卡片视图">📋</button>
+    <button id="historyToggle" title="搜索历史">🕐</button>
+    <button id="shareBtn" title="复制分享链接" style="display:none">🔗 分享</button>
+    <button id="themeToggle" title="深色/浅色/自动">🌙</button>
+    <span class="version" id="appVersion"></span>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>多站聯合影片搜尋</h1>
+    <p>描述场景 → 智能标签 → 多站直达 · 支持分享链接给朋友</p>
+  </div>
+
+  <!-- 区域 -->
+  <div class="region-tabs" id="regionTabs"></div>
+
+  <!-- AI 描述面板 -->
+  <div class="desc-panel">
+    <div class="desc-row">
+      <input class="desc-input" id="descInput"
+        placeholder="描述你想看的场景，如「金发女郎办公室穿黑丝」..."
+        autofocus autocomplete="off" />
+      <button class="btn btn-primary" id="searchBtn">🔍 搜索</button>
+      <button class="btn btn-accent" id="directBtn">▶ 直达</button>
+      <button class="btn btn-blindbox" id="blindBoxBtn">🎲 盲盒</button>
+    </div>
+    <div class="suggest-dropdown" id="suggestDropdown"></div>
+    <div class="desc-status" id="descStatus">输入一段描述，系统自动匹配 2-3 个特征标签</div>
+    <div class="desc-features" id="featureChips"></div>
+  </div>
+
+  <!-- 站点开关 -->
+  <div class="site-toggles" id="siteToggles"></div>
+
+  <!-- 搜索历史 -->
+  <div class="history-panel" id="historyPanel">
+    <div class="history-header">
+      <span>📋 最近搜索</span>
+      <button id="clearHistory">清除全部</button>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+
+  <!-- 标签分类 -->
+  <div class="tag-categories" id="tagCategories"></div>
+
+  <!-- 快捷标签 -->
+  <div class="tags" id="tagList"></div>
+
+  <!-- 结果 -->
+  <div id="resultsContainer" style="display:none">
+    <div class="results-title" id="resultsTitle"></div>
+    <div class="results-grid" id="resultsGrid"></div>
+  </div>
+
+  <div class="empty" id="emptyState">
+    <span class="icon">🚀</span>
+    <p>输入描述、点击标签、或试试 🎲 盲盒随机探索</p>
+  </div>
+
+  <div class="footer">
+    纯前端 · 无追踪 · 仅供学习参考 ·
+    <a href="https://github.com/zhaoxuanding/search" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+
+</body>
+</html>
